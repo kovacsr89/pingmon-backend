@@ -1,0 +1,154 @@
+{
+  "aws": {
+    "group": "cloud",
+    "name": "Amazon Web Services",
+    "asn": "AS16509",
+    "website": "https://aws.amazon.com",
+    "peeringdb": "https://www.peeringdb.com/asn/16509",
+    "looking_glass": null
+  },
+
+  "gc": {
+    "group": "cloud",
+    "name": "Google Cloud Platform",
+    "asn": "AS15169",
+    "website": "https://cloud.google.com",
+    "peeringdb": "https://www.peeringdb.com/asn/15169",
+    "looking_glass": null
+  },
+
+  "azure": {
+    "group": "cloud",
+    "name": "Microsoft Azure",
+    "asn": "AS8075",
+    "website": "https://azure.microsoft.com",
+    "peeringdb": "https://www.peeringdb.com/asn/8075",
+    "looking_glass": null
+  },
+
+  "oc": {
+    "group": "cloud",
+    "name": "Oracle Cloud Infrastructure",
+    "asn": "AS31898",
+    "website": "https://www.oracle.com/cloud/",
+    "peeringdb": "https://www.peeringdb.com/asn/31898",
+    "looking_glass": null
+  },
+
+  "akamai": {
+    "group": "cdn",
+    "name": "Akamai",
+    "asn": "AS20940",
+    "website": "https://www.akamai.com",
+    "peeringdb": "https://www.peeringdb.com/asn/20940",
+    "looking_glass": null
+  },
+
+  "amazon_cf": {
+    "group": "cdn",
+    "name": "Amazon CloudFront",
+    "asn": "AS16509",
+    "website": "https://aws.amazon.com/cloudfront/",
+    "peeringdb": "https://www.peeringdb.com/asn/16509",
+    "looking_glass": null
+  },
+
+  "bunny": {
+    "group": "cdn",
+    "name": "Bunny.net",
+    "asn": "AS200019",
+    "website": "https://bunny.net",
+    "peeringdb": "https://www.peeringdb.com/asn/200019",
+    "looking_glass": null
+  },
+
+  "cloudflare": {
+    "group": "cdn",
+    "name": "Cloudflare",
+    "asn": "AS13335",
+    "website": "https://www.cloudflare.com",
+    "peeringdb": "https://www.peeringdb.com/asn/13335",
+    "looking_glass": null
+  },
+
+  "fastly": {
+    "group": "cdn",
+    "name": "Fastly",
+    "asn": "AS54113",
+    "website": "https://www.fastly.com",
+    "peeringdb": "https://www.peeringdb.com/asn/54113",
+    "looking_glass": null
+  },
+
+  "gcore": {
+    "group": "cdn",
+    "name": "Gcore",
+    "asn": "AS199524",
+    "website": "https://gcore.com",
+    "peeringdb": "https://www.peeringdb.com/asn/199524",
+    "looking_glass": "https://lg.gcore.com"
+  },
+
+  "arelion": {
+    "group": "backbone",
+    "name": "Arelion",
+    "asn": "AS1299",
+    "website": "https://www.arelion.com",
+    "peeringdb": "https://www.peeringdb.com/asn/1299",
+    "looking_glass": "https://lg.twelve99.net"
+  },
+
+  "cogent": {
+    "group": "backbone",
+    "name": "Cogent Communications",
+    "asn": "AS174",
+    "website": "https://www.cogentco.com",
+    "peeringdb": "https://www.peeringdb.com/asn/174",
+    "looking_glass": "https://www.cogentco.com/en/looking-glass"
+  },
+
+  "colt": {
+    "group": "backbone",
+    "name": "Colt Technology Services",
+    "asn": "AS8220",
+    "website": "https://www.colt.net",
+    "peeringdb": "https://www.peeringdb.com/asn/8220",
+    "looking_glass": "https://portal.colt.net/lg"
+  },
+
+  "he": {
+    "group": "backbone",
+    "name": "Hurricane Electric",
+    "asn": "AS6939",
+    "website": "https://he.net",
+    "peeringdb": "https://www.peeringdb.com/asn/6939",
+    "looking_glass": "https://lg.he.net"
+  },
+
+  "ntt": {
+    "group": "backbone",
+    "name": "NTT Global IP Network",
+    "asn": "AS2914",
+    "website": "https://www.gin.ntt.net",
+    "peeringdb": "https://www.peeringdb.com/asn/2914",
+    "looking_glass": "https://www.gin.ntt.net/looking-glass-landing/"
+  },
+
+  "retn": {
+    "group": "backbone",
+    "name": "RETN",
+    "asn": "AS9002",
+    "website": "https://www.retn.net",
+    "peeringdb": "https://www.peeringdb.com/asn/9002",
+    "looking_glass": "http://lg.retn.net"
+  },
+
+  "tata": {
+    "group": "backbone",
+    "name": "Tata Communications",
+    "asn": "AS6453",
+    "website": "https://www.tatacommunications.com",
+    "peeringdb": "https://www.peeringdb.com/asn/6453",
+    "looking_glass": "https://lg.as6453.net"
+  }
+}

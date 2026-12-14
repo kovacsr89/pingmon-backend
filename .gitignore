@@ -1,0 +1,27 @@
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime data, RRD databases & rendered artifacts
+data/
+*.rrd
+*.png
+*.json
+!config/providers.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
