@@ -4,7 +4,7 @@ Lightweight Python ingest, RRDtool aggregation, chart rendering, and Cloudflare 
 
 - **Live Dashboard:** [pingmon.pages.dev](https://pingmon.pages.dev)  
 - **Frontend Repository:** [pingmon-website](https://github.com/kovacsr89/pingmon-website)
-- **Openwrt Repository:** [pingmon-openwrt](https://github.com/kovacsr89/pingmon-openwrt)
+- **OpenWrt Repository:** [pingmon-openwrt](https://github.com/kovacsr89/pingmon-openwrt)
 
 ---
 
@@ -16,7 +16,7 @@ The backend receives periodic probe batches from an OpenWrt router over WireGuar
 
 - **WireGuard-Restricted HTTP Ingest:** Receives probe batches through a dedicated Docker routed bridge (`br-pingmon`), with access controlled by the VPS firewall and application-level source IP validation (`ALLOWED_CLIENT_IP`).
 - **RRDtool Time-Series Storage:** Maintains dedicated `.rrd` databases for ~180 IPv4 and IPv6 endpoints across cloud providers, CDNs, and Tier-1 backbones.
-- **Hourly Chart & JSON Rendering:** Generates `1553 × 394` px dark/light PNG graphs and aggregated JSON payloads for **24-hour (`1d`)**, **7-day (`7d`)**, and **30-day (`30d`)** windows.
+- **Hourly Chart & JSON Rendering:** Generates `1553 × 394` px dark/light PNG graphs and aggregated JSON payloads for **24-hour (`1d`)**, **7-day (`7d`)**, and **30-day (`30d`)** windows. Chart generation is scheduled at minute `:02` of each hour, with the goal of publishing updated artifacts to Cloudflare R2 before minute `:03`.
 - **Cloudflare R2 Synchronization:** Uploads rendered charts, JSON summaries, and the network directory (`networks.json`) directly to Cloudflare R2.
 - **Hardened Container Runtime:** Runs with a read-only root filesystem, dropped Linux capabilities (`cap_drop: ALL`), `no-new-privileges`, and an integrated `/healthz` check.
 
@@ -27,7 +27,7 @@ The backend receives periodic probe batches from an OpenWrt router over WireGuar
 ```text
 +-----------------------+      WireGuard      +----------------------------+
 |    OpenWrt Router     | ------------------> |      Pingmon Backend       |
-|  fping (10s probes)   |    2-min batches    |  Python Ingest + RRDtool   |
+|  fping (8s intervals)   |    2-min batches    |  Python Ingest + RRDtool   |
 +-----------------------+                     +-------------+--------------+
                                                             |
                                                             | Hourly PNG + JSON
@@ -37,6 +37,10 @@ The backend receives periodic probe batches from an OpenWrt router over WireGuar
 |  (pingmon.pages.dev)  |    /charts & /api   |    Zero-egress storage     |
 +-----------------------+                     +----------------------------+
 ```
+
+### Measurement Timing
+
+Probes run at 8-second intervals, while the 12 results from each 120-second measurement cycle are mapped to consecutive 10-second RRDtool time slots. These timestamps are logical storage slots, not exact ICMP transmission times.
 
 ---
 
@@ -102,6 +106,8 @@ Configure the service using the environment variables below. Copy `.env.example`
 `docker-compose.yml` configures a routed bridge network (`br-pingmon`, `172.19.1.0/24`) with `com.docker.network.bridge.trusted_host_interfaces: wg0`. The OpenWrt router can reach the container directly at `172.19.1.2:8080` over WireGuard without a conventional host-port mapping, preserving the router's WireGuard source IP for `ALLOWED_CLIENT_IP` validation.
 
 **Security:** Docker routed mode and `published: 0` do not, by themselves, restrict access to WireGuard. The VPS must enforce the intended source and interface restrictions in its forwarding firewall rules (for example, nftables). Verify these rules before exposing the service.
+
+**WireGuard Requirement:** The backend receives probe data through an independently configured WireGuard tunnel. Tunnel configuration, routing, and key management are handled outside this repository and must be configured separately.
 
 Never commit `.env` or Cloudflare R2 credentials. Keep `.env` and the persistent `data/` directory out of version control (for example, via `.gitignore`).
 
